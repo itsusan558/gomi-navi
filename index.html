@@ -3,210 +3,842 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ゴミ分別ナビ｜品名を入力して分別方法を検索</title>
-<meta name="description" content="「これ何ゴミ？」品名を入力するだけでゴミの分別方法がわかる。燃えるゴミ・燃えないゴミ・資源ゴミ・粗大ゴミを即判定。">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗑</text></svg>">
+<title>ゴミ分別ナビ｜これ何ゴミ？400品目×10都市の地域別分別検索</title>
+<meta name="description" content="「これ何ゴミ？」品名を入れるだけで分別方法がわかる。東京23区・横浜・大阪など10都市の地域別ルールに対応。400+品目、8カテゴリ。">
+<meta property="og:title" content="ゴミ分別ナビ｜これ何ゴミ？地域別・400品目対応">
+<meta property="og:description" content="品名を入力するだけでゴミの分別方法がわかる無料ツール。10都市の地域別ルール対応。400+品目、8カテゴリ。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap');
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#f8f9fb;--card:#fff;--input:#f1f3f5;--text:#1a1c23;--text2:#5f6368;--text3:#9aa0a6;--accent:#4f46e5;--accent-l:#e0e7ff;--green:#059669;--green-l:#d1fae5;--amber:#d97706;--amber-l:#fef3c7;--red:#dc2626;--red-l:#fee2e2;--blue:#2563eb;--blue-l:#dbeafe;--purple:#7c3aed;--purple-l:#ede9fe;--border:#e5e7eb;--shadow:0 1px 3px rgba(0,0,0,0.06);--r:12px;--font:-apple-system,'Segoe UI','Noto Sans JP',sans-serif}
-body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased;font-size:14px}
-.container{max-width:640px;margin:0 auto;padding:24px 20px 60px}
-.header{text-align:center;padding:32px 0 28px}
-.header h1{font-size:28px;font-weight:800;letter-spacing:-0.5px}
-.header h1 span{color:var(--green)}
-.header p{color:var(--text2);font-size:14px;margin-top:4px}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--green-l);color:var(--green);margin-top:10px}
-.search-box{position:relative;margin-bottom:20px}
-.search-box input{width:100%;padding:16px 18px 16px 48px;border:2px solid var(--border);border-radius:14px;background:var(--card);font-size:16px;font-family:var(--font);color:var(--text);box-shadow:var(--shadow);transition:border-color 0.2s,box-shadow 0.2s}
-.search-box input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-l)}
+:root{
+  --bg:#f0f2f5;--card:#fff;--input:#f7f8fa;--text:#111827;--text2:#4b5563;--text3:#9ca3af;
+  --accent:#10b981;--accent-d:#059669;--accent-l:#d1fae5;--accent-xl:#ecfdf5;
+  --red:#ef4444;--red-l:#fee2e2;--red-xl:#fef2f2;
+  --blue:#3b82f6;--blue-l:#dbeafe;--blue-xl:#eff6ff;
+  --green:#22c55e;--green-l:#dcfce7;--green-xl:#f0fdf4;
+  --purple:#8b5cf6;--purple-l:#ede9fe;--purple-xl:#f5f3ff;
+  --amber:#f59e0b;--amber-l:#fef3c7;--amber-xl:#fffbeb;
+  --cyan:#06b6d4;--cyan-l:#cffafe;--cyan-xl:#ecfeff;
+  --pink:#ec4899;--pink-l:#fce7f3;--pink-xl:#fdf2f8;
+  --gray:#6b7280;--gray-l:#f3f4f6;
+  --border:#e5e7eb;--border2:#d1d5db;
+  --shadow:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.1);--shadow-lg:0 8px 30px rgba(0,0,0,0.12);
+  --r:14px;--r-sm:10px;
+  --font:'Noto Sans JP',-apple-system,'Segoe UI',sans-serif;
+  --ease:0.25s cubic-bezier(0.4,0,0.2,1)
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7;font-size:14px;-webkit-font-smoothing:antialiased}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#065f46 0%,#059669 50%,#34d399 100%);color:#fff;padding:48px 20px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40%;right:-20%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,0.05) 0%,transparent 70%);border-radius:50%}
+.hero *{position:relative;z-index:1}
+.hero-icon{font-size:56px;margin-bottom:12px;display:block}
+.hero h1{font-size:32px;font-weight:900;letter-spacing:-0.5px;margin-bottom:6px}
+.hero p{font-size:15px;opacity:0.9;max-width:400px;margin:0 auto}
+.hero-stats{display:flex;justify-content:center;gap:24px;margin-top:20px}
+.hero-stat{text-align:center}
+.hero-stat .n{font-size:28px;font-weight:900}
+.hero-stat .l{font-size:11px;opacity:0.8}
+
+/* Search */
+.search-wrap{max-width:600px;margin:-28px auto 0;padding:0 16px;position:relative;z-index:10}
+.search-box{position:relative}
+.search-box input{width:100%;padding:18px 56px 18px 52px;border:2px solid transparent;border-radius:16px;background:var(--card);font-size:16px;font-family:var(--font);color:var(--text);box-shadow:var(--shadow-lg);transition:all var(--ease)}
+.search-box input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-l),var(--shadow-lg)}
 .search-box input::placeholder{color:var(--text3)}
-.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:20px}
-.results{margin-top:8px}
-.result-card{background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:12px;box-shadow:var(--shadow);transition:border-color 0.2s;cursor:default}
-.result-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.result-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
-.result-name{font-size:17px;font-weight:700}
-.result-category{font-size:13px;font-weight:600;margin-top:2px}
-.result-tips{background:var(--input);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text2);line-height:1.7;margin-top:10px}
-.result-tips strong{color:var(--text)}
-.cat-moeru .result-card{border-color:#f87171} .cat-moeru .result-icon{background:var(--red-l)} .cat-moeru .result-category{color:var(--red)}
-.cat-moenai .result-card{border-color:#60a5fa} .cat-moenai .result-icon{background:var(--blue-l)} .cat-moenai .result-category{color:var(--blue)}
-.cat-shigen .result-card{border-color:#34d399} .cat-shigen .result-icon{background:var(--green-l)} .cat-shigen .result-category{color:var(--green)}
-.cat-sodai .result-card{border-color:#a78bfa} .cat-sodai .result-icon{background:var(--purple-l)} .cat-sodai .result-category{color:var(--purple)}
-.cat-yugai .result-card{border-color:#fbbf24} .cat-yugai .result-icon{background:var(--amber-l)} .cat-yugai .result-category{color:var(--amber)}
-.popular{margin-top:24px}
-.popular h2{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px}
-.tag-cloud{display:flex;flex-wrap:wrap;gap:6px}
-.tag{background:var(--card);border:1.5px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;cursor:pointer;transition:all 0.2s;font-family:var(--font)}
-.tag:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-l)}
-.category-guide{margin-top:32px}
-.category-guide h2{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px}
-.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.guide-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
-.guide-card .gc-icon{font-size:24px;margin-bottom:6px}
-.guide-card .gc-name{font-size:14px;font-weight:700;margin-bottom:2px}
-.guide-card .gc-desc{font-size:11px;color:var(--text2);line-height:1.5}
-.empty{text-align:center;padding:40px 20px;color:var(--text3)}
-.empty .emoji{font-size:48px;margin-bottom:12px}
-.footer{text-align:center;padding:32px 0 16px;color:var(--text3);font-size:12px}
+.search-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:24px;height:24px}
+.search-icon svg{width:24px;height:24px;color:var(--text3)}
+.clear-btn{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:var(--gray-l);border:none;width:28px;height:28px;border-radius:50%;font-size:14px;color:var(--text3);cursor:pointer;display:none;align-items:center;justify-content:center;transition:all var(--ease)}
+.clear-btn.show{display:flex}
+.clear-btn:hover{background:var(--border);color:var(--text)}
+.suggest{position:absolute;top:100%;left:0;right:0;background:var(--card);border-radius:0 0 16px 16px;box-shadow:var(--shadow-lg);max-height:260px;overflow-y:auto;display:none;z-index:20;border:1px solid var(--border);border-top:none}
+.suggest.show{display:block}
+.suggest-item{padding:12px 18px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:10px;transition:background var(--ease)}
+.suggest-item:hover,.suggest-item.active{background:var(--accent-xl)}
+.suggest-item .si-cat{font-size:11px;color:var(--text3);margin-left:auto}
+
+/* Container */
+.container{max-width:700px;margin:0 auto;padding:20px 16px 60px}
+
+/* Category Tabs */
+.cat-tabs{display:flex;gap:6px;overflow-x:auto;padding:16px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cat-tabs::-webkit-scrollbar{display:none}
+.cat-tab{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:100px;border:1.5px solid var(--border);background:var(--card);font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:all var(--ease);flex-shrink:0;font-family:var(--font)}
+.cat-tab:hover{border-color:var(--accent);color:var(--accent)}
+.cat-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cat-tab .ct-icon{font-size:16px}
+.cat-tab .ct-count{font-size:11px;opacity:0.7;margin-left:2px}
+
+/* Results */
+.results-header{display:flex;justify-content:space-between;align-items:center;padding:16px 0 8px;font-size:13px;color:var(--text2)}
+.results-header strong{color:var(--text)}
+
+.result-card{background:var(--card);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;transition:all var(--ease);border:1.5px solid var(--border);animation:fadeUp 0.3s ease both}
+.result-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.rc-main{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer}
+.rc-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rc-icon svg{width:26px;height:26px}
+.rc-body{flex:1;min-width:0}
+.rc-name{font-size:16px;font-weight:700;line-height:1.3}
+.rc-aliases{font-size:11px;color:var(--text3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-badge{padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.rc-chevron{color:var(--text3);transition:transform var(--ease);flex-shrink:0}
+.result-card.open .rc-chevron{transform:rotate(180deg)}
+
+.rc-detail{display:none;padding:0 18px 18px;border-top:1px solid var(--border);margin-top:0}
+.result-card.open .rc-detail{display:block}
+.rc-detail-inner{padding-top:14px}
+.rc-tip{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;font-size:13px;color:var(--text2);line-height:1.7}
+.rc-tip-icon{width:20px;height:20px;flex-shrink:0;margin-top:2px}
+.rc-tip-icon svg{width:20px;height:20px}
+.rc-steps{list-style:none;counter-reset:step}
+.rc-steps li{counter-increment:step;padding:6px 0 6px 32px;position:relative;font-size:13px;color:var(--text2)}
+.rc-steps li::before{content:counter(step);position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:50%;background:var(--accent-l);color:var(--accent-d);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rc-warning{background:var(--amber-xl);border:1px solid #fde68a;border-radius:8px;padding:10px 14px;font-size:12px;color:#92400e;display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+
+/* Category colors */
+.cat-moeru .rc-icon{background:var(--red-l)} .cat-moeru .rc-badge{background:var(--red-l);color:var(--red)} .cat-moeru .rc-steps li::before{background:var(--red-l);color:var(--red)}
+.cat-moenai .rc-icon{background:var(--blue-l)} .cat-moenai .rc-badge{background:var(--blue-l);color:var(--blue)} .cat-moenai .rc-steps li::before{background:var(--blue-l);color:var(--blue)}
+.cat-shigen .rc-icon{background:var(--green-l)} .cat-shigen .rc-badge{background:var(--green-l);color:var(--green)} .cat-shigen .rc-steps li::before{background:var(--green-l);color:var(--green)}
+.cat-pla .rc-icon{background:var(--cyan-l)} .cat-pla .rc-badge{background:var(--cyan-l);color:var(--cyan)} .cat-pla .rc-steps li::before{background:var(--cyan-l);color:var(--cyan)}
+.cat-sodai .rc-icon{background:var(--purple-l)} .cat-sodai .rc-badge{background:var(--purple-l);color:var(--purple)} .cat-sodai .rc-steps li::before{background:var(--purple-l);color:var(--purple)}
+.cat-yugai .rc-icon{background:var(--amber-l)} .cat-yugai .rc-badge{background:var(--amber-l);color:var(--amber)} .cat-yugai .rc-steps li::before{background:var(--amber-l);color:var(--amber)}
+.cat-kaden .rc-icon{background:var(--pink-l)} .cat-kaden .rc-badge{background:var(--pink-l);color:var(--pink)} .cat-kaden .rc-steps li::before{background:var(--pink-l);color:var(--pink)}
+.cat-clothing .rc-icon{background:#fae8ff} .cat-clothing .rc-badge{background:#fae8ff;color:#a855f7} .cat-clothing .rc-steps li::before{background:#fae8ff;color:#a855f7}
+
+/* Popular / Recent */
+.section{margin-top:28px}
+.section-title{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.tag-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--card);border:1.5px solid var(--border);border-radius:100px;padding:7px 16px;font-size:13px;cursor:pointer;transition:all var(--ease);font-family:var(--font);font-weight:500;box-shadow:var(--shadow)}
+.tag:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-xl);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+
+/* Tips */
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tip-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:16px;box-shadow:var(--shadow)}
+.tip-card .tc-icon{font-size:28px;margin-bottom:8px;display:block}
+.tip-card .tc-title{font-size:14px;font-weight:700;margin-bottom:4px}
+.tip-card .tc-desc{font-size:12px;color:var(--text2);line-height:1.6}
+
+/* Empty */
+.empty{text-align:center;padding:48px 20px}
+.empty svg{width:80px;height:80px;color:var(--text3);margin-bottom:16px}
+.empty p{color:var(--text3);font-size:15px}
+
+/* Region Selector */
+.region-bar{max-width:600px;margin:12px auto 0;padding:0 16px}
+.region-select-wrap{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:10px 16px;box-shadow:var(--shadow)}
+.region-select-wrap .rs-icon{font-size:20px;flex-shrink:0}
+.region-select-wrap label{font-size:12px;font-weight:600;color:var(--text2);white-space:nowrap}
+.region-select-wrap select{flex:1;border:none;background:transparent;font-size:14px;font-weight:600;font-family:var(--font);color:var(--text);outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:20px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center}
+.region-note{background:var(--blue-xl);border:1px solid var(--blue-l);border-radius:8px;padding:10px 14px;font-size:12px;color:#1e40af;display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.region-note .rn-icon{flex-shrink:0;font-size:14px;margin-top:1px}
+.region-note .rn-text{line-height:1.6}
+.region-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;background:var(--blue-l);color:var(--blue);margin-left:6px;vertical-align:middle}
+
+/* Footer */
+.footer{text-align:center;padding:40px 20px 20px;color:var(--text3);font-size:12px;line-height:1.8}
 .footer a{color:var(--accent);text-decoration:none}
-.note-box{background:var(--input);border-radius:8px;padding:12px 16px;font-size:12px;color:var(--text2);line-height:1.7;margin-top:20px}
-@media(max-width:600px){.container{padding:16px 12px 40px}.header h1{font-size:22px}.guide-grid{grid-template-columns:1fr}}
+
+/* Responsive */
+@media(max-width:600px){
+  .hero{padding:36px 16px 52px}
+  .hero h1{font-size:26px}
+  .hero-stats{gap:16px}
+  .hero-stat .n{font-size:22px}
+  .tips-grid{grid-template-columns:1fr}
+  .rc-main{padding:14px}
+  .rc-icon{width:40px;height:40px;border-radius:10px}
+}
 </style>
 </head>
 <body>
-<div class="container">
-<header class="header">
-  <h1>ゴミ分別<span>ナビ</span></h1>
-  <p>「これ何ゴミ？」品名を入力して分別方法を検索</p>
-  <span class="badge">200+ 品目対応</span>
-</header>
 
-<div class="search-box">
-  <span class="search-icon">🔍</span>
-  <input type="text" id="search" placeholder="品名を入力... 例: ペットボトル" oninput="doSearch()" autofocus autocomplete="off">
-</div>
-
-<div id="results" class="results"></div>
-
-<div id="popular" class="popular">
-  <h2>よく検索される品目</h2>
-  <div class="tag-cloud" id="tags"></div>
-</div>
-
-<div class="category-guide">
-  <h2>分別カテゴリ</h2>
-  <div class="guide-grid">
-    <div class="guide-card"><div class="gc-icon">🔥</div><div class="gc-name" style="color:var(--red)">燃えるゴミ</div><div class="gc-desc">生ゴミ、紙くず、衣類、革製品、プラ（汚れ）</div></div>
-    <div class="guide-card"><div class="gc-icon">🧱</div><div class="gc-name" style="color:var(--blue)">燃えないゴミ</div><div class="gc-desc">金属、ガラス、陶器、小型家電</div></div>
-    <div class="guide-card"><div class="gc-icon">♻️</div><div class="gc-name" style="color:var(--green)">資源ゴミ</div><div class="gc-desc">ペットボトル、缶、びん、新聞、段ボール</div></div>
-    <div class="guide-card"><div class="gc-icon">🛋️</div><div class="gc-name" style="color:var(--purple)">粗大ゴミ</div><div class="gc-desc">30cm超の家具・家電・寝具</div></div>
+<div class="hero">
+  <span class="hero-icon">♻️</span>
+  <h1>ゴミ分別ナビ</h1>
+  <p>「これ何ゴミ？」もう迷わない。<br>品名を入力するだけで分別方法がすぐわかる。</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="n" id="item-count">0</div><div class="l">登録品目</div></div>
+    <div class="hero-stat"><div class="n">10</div><div class="l">対応都市</div></div>
+    <div class="hero-stat"><div class="n">0円</div><div class="l">完全無料</div></div>
   </div>
 </div>
 
-<div class="note-box">
-  ※ 一般的な分別ルールに基づいた目安です。自治体によって異なる場合があります。<br>
-  ※ 正確な分別方法はお住まいの自治体のホームページをご確認ください。
+<div class="search-wrap">
+  <div class="search-box" id="searchBox">
+    <span class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+    <input type="text" id="search" placeholder="品名を入力… 例: ペットボトル、傘、乾電池" oninput="onInput()" onfocus="onInput()" autocomplete="off">
+    <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
+    <div class="suggest" id="suggest"></div>
+  </div>
 </div>
 
-<footer class="footer">
-  ゴミ分別ナビ v1.0.0 — データは送信されません。<br>
-  <a href="https://jp-tools-1053500313161.asia-northeast1.run.app">JP Tools</a>
-</footer>
+<div class="region-bar">
+  <div class="region-select-wrap">
+    <span class="rs-icon">📍</span>
+    <label>お住まいの地域</label>
+    <select id="regionSelect" onchange="onRegionChange()">
+      <option value="default">全国共通（一般ルール）</option>
+      <option value="tokyo23">東京23区</option>
+      <option value="yokohama">横浜市</option>
+      <option value="kawasaki">川崎市</option>
+      <option value="osaka">大阪市</option>
+      <option value="nagoya">名古屋市</option>
+      <option value="sapporo">札幌市</option>
+      <option value="fukuoka">福岡市</option>
+      <option value="kyoto">京都市</option>
+      <option value="kobe">神戸市</option>
+    </select>
+  </div>
+</div>
+
+<div class="container">
+  <div class="cat-tabs" id="catTabs"></div>
+  <div id="resultsHeader" class="results-header" style="display:none"></div>
+  <div id="results"></div>
+
+  <div id="homeContent">
+    <!-- Recent -->
+    <div class="section" id="recentSection" style="display:none">
+      <div class="section-title">最近検索した品目</div>
+      <div class="tag-wrap" id="recentTags"></div>
+    </div>
+
+    <!-- Popular -->
+    <div class="section">
+      <div class="section-title">よく検索される品目</div>
+      <div class="tag-wrap" id="popularTags"></div>
+    </div>
+
+    <!-- Tips -->
+    <div class="section">
+      <div class="section-title">知っておきたい分別の豆知識</div>
+      <div class="tips-grid">
+        <div class="tip-card"><span class="tc-icon">🧴</span><div class="tc-title">プラマーク ♻ を確認</div><div class="tc-desc">容器にプラマークがあれば「プラスチック資源」。マークがないプラは燃えるゴミが多い。</div></div>
+        <div class="tip-card"><span class="tc-icon">🥫</span><div class="tc-title">缶は軽くすすぐだけ</div><div class="tc-desc">缶やペットボトルは軽くすすげばOK。洗剤で洗う必要はありません。水の節約にも。</div></div>
+        <div class="tip-card"><span class="tc-icon">📺</span><div class="tc-title">家電4品目は特別</div><div class="tc-desc">テレビ・冷蔵庫・洗濯機・エアコンは家電リサイクル法の対象。粗大ゴミには出せません。</div></div>
+        <div class="tip-card"><span class="tc-icon">🔋</span><div class="tc-title">電池は絶縁を忘れずに</div><div class="tc-desc">乾電池やボタン電池は両端にテープを貼って絶縁。充電池は家電量販店の回収BOXへ。</div></div>
+        <div class="tip-card"><span class="tc-icon">📦</span><div class="tc-title">段ボールは最強の資源</div><div class="tc-desc">段ボールのリサイクル率は95%以上。畳んで紐で束ねるだけ。テープは貼ったままでOK。</div></div>
+        <div class="tip-card"><span class="tc-icon">👕</span><div class="tc-title">きれいな服は古着回収</div><div class="tc-desc">まだ着られる服は自治体の古着回収やリサイクルショップへ。汚れた服は燃えるゴミ。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--input);border-radius:var(--r-sm);padding:14px 18px;font-size:12px;color:var(--text2);line-height:1.8;margin-top:28px;border:1px solid var(--border)">
+    ※ 一般的な分別ルールに基づいた目安です。<strong>自治体によって異なる場合があります</strong>。<br>
+    ※ 正確な分別方法はお住まいの市区町村のホームページをご確認ください。
+  </div>
+
+  <footer class="footer">
+    ゴミ分別ナビ v2.1.0<br>
+    ブラウザ完結 — データは一切送信されません<br>
+    <a href="https://jp-tools-1053500313161.asia-northeast1.run.app">JP Tools</a> | <a href="https://github.com/itsusan558/gomi-navi">GitHub</a>
+  </footer>
 </div>
 
 <script>
-const items = [
-  // 燃えるゴミ
-  {name:'生ゴミ',alias:['残飯','食べ残し','食品','野菜くず'],cat:'moeru',icon:'🔥',tips:'水をよく切ってから出してください'},
-  {name:'紙くず',alias:['メモ','ティッシュ','紙ナプキン'],cat:'moeru',icon:'🔥',tips:'汚れた紙はリサイクルできません'},
-  {name:'割り箸',alias:['わりばし','箸'],cat:'moeru',icon:'🔥',tips:'竹串なども同様'},
-  {name:'おむつ',alias:['オムツ','紙おむつ'],cat:'moeru',icon:'🔥',tips:'汚物を取り除いてから出してください'},
-  {name:'衣類',alias:['服','洋服','Tシャツ','ジーンズ','下着','靴下'],cat:'moeru',icon:'🔥',tips:'資源回収に出せる場合も。きれいなものは古着回収へ'},
-  {name:'革製品',alias:['革','レザー','財布','ベルト','革靴'],cat:'moeru',icon:'🔥',tips:'金属部品は外してください'},
-  {name:'ゴム製品',alias:['ゴム','輪ゴム','ゴム手袋'],cat:'moeru',icon:'🔥',tips:''},
-  {name:'木の枝',alias:['木','枝','落ち葉','草'],cat:'moeru',icon:'🔥',tips:'50cm以内に切って束ねてください'},
-  {name:'食用油',alias:['油','サラダ油','天ぷら油'],cat:'moeru',icon:'🔥',tips:'紙や布に染み込ませるか凝固剤で固めてから'},
-  {name:'CD/DVD',alias:['CD','DVD','ブルーレイ','BD'],cat:'moeru',icon:'🔥',tips:'ケースも燃えるゴミ'},
-  {name:'ぬいぐるみ',alias:['人形','フィギュア'],cat:'moeru',icon:'🔥',tips:'30cm超は粗大ゴミ'},
-  {name:'レシート',alias:['感熱紙','レジ'],cat:'moeru',icon:'🔥',tips:'感熱紙はリサイクル不可'},
-  {name:'使い捨てマスク',alias:['マスク','不織布マスク'],cat:'moeru',icon:'🔥',tips:'ビニール袋に入れて口を縛ってから'},
-  {name:'汚れたプラスチック',alias:['汚れたプラ','マヨネーズ容器'],cat:'moeru',icon:'🔥',tips:'洗っても汚れが落ちないプラは燃えるゴミ'},
-  {name:'写真',alias:['プリント'],cat:'moeru',icon:'🔥',tips:''},
-  {name:'保冷剤',alias:['アイスノン'],cat:'moeru',icon:'🔥',tips:''},
-  {name:'使い捨てカイロ',alias:['カイロ'],cat:'moeru',icon:'🔥',tips:'冷ましてから出してください'},
-  // 燃えないゴミ
-  {name:'フライパン',alias:['鍋','やかん','ケトル'],cat:'moenai',icon:'🧱',tips:'取っ手が外せる場合は分別'},
-  {name:'傘',alias:['かさ','折りたたみ傘'],cat:'moenai',icon:'🧱',tips:'金属部分があるため'},
-  {name:'鏡',alias:['ミラー'],cat:'moenai',icon:'🧱',tips:'割れたものは新聞紙で包んで「キケン」と表記'},
-  {name:'コップ',alias:['グラス','ワイングラス','ガラスコップ'],cat:'moenai',icon:'🧱',tips:'割れたものは新聞紙に包んで'},
-  {name:'包丁',alias:['ナイフ','カッター','はさみ'],cat:'moenai',icon:'🧱',tips:'刃を新聞紙で包み「キケン」と表記'},
-  {name:'電球',alias:['白熱電球','LED電球'],cat:'moenai',icon:'🧱',tips:'蛍光灯は有害ゴミ'},
-  {name:'陶器',alias:['茶碗','皿','花瓶','植木鉢'],cat:'moenai',icon:'🧱',tips:'割れたものは新聞紙で包んで'},
-  {name:'小型家電',alias:['ドライヤー','アイロン','時計','リモコン','電卓'],cat:'moenai',icon:'🧱',tips:'電池は抜いてから。回収ボックスもチェック'},
-  {name:'針金ハンガー',alias:['ハンガー','金属ハンガー'],cat:'moenai',icon:'🧱',tips:'プラスチックハンガーは燃えるゴミ'},
-  {name:'スプレー缶',alias:['エアゾール','制汗剤','ヘアスプレー'],cat:'moenai',icon:'🧱',tips:'必ず使い切ってから。穴は開けなくてOK（自治体による）'},
-  {name:'ライター',alias:['100円ライター'],cat:'moenai',icon:'🧱',tips:'ガスを使い切ってから'},
-  // 資源ゴミ
-  {name:'ペットボトル',alias:['PET','ペット'],cat:'shigen',icon:'♻️',tips:'キャップとラベルを外し、中を軽くすすいでから。キャップはプラゴミへ'},
-  {name:'アルミ缶',alias:['缶','空き缶','ビール缶','ジュースの缶'],cat:'shigen',icon:'♻️',tips:'中を軽くすすいでから'},
-  {name:'スチール缶',alias:['缶詰'],cat:'shigen',icon:'♻️',tips:'中を軽くすすいでから'},
-  {name:'びん',alias:['ガラスびん','ジャム瓶','ワインボトル','瓶'],cat:'shigen',icon:'♻️',tips:'フタを外し、中を軽くすすいでから'},
-  {name:'新聞紙',alias:['新聞','チラシ'],cat:'shigen',icon:'♻️',tips:'紐で十字に縛って'},
-  {name:'段ボール',alias:['ダンボール','amazonの箱'],cat:'shigen',icon:'♻️',tips:'畳んで紐で縛って。テープは貼ったままでOK'},
-  {name:'雑誌',alias:['本','漫画','カタログ','パンフレット'],cat:'shigen',icon:'♻️',tips:'紐で縛って'},
-  {name:'牛乳パック',alias:['紙パック','ジュースパック'],cat:'shigen',icon:'♻️',tips:'洗って開いて乾かしてから'},
-  {name:'古紙',alias:['封筒','コピー用紙','シュレッダー'],cat:'shigen',icon:'♻️',tips:'紙袋に入れてまとめて'},
-  {name:'プラスチック容器',alias:['プラ','食品トレー','卵パック','弁当容器','プラマーク'],cat:'shigen',icon:'♻️',tips:'軽く洗ってから。プラマーク（♻）が目印'},
-  {name:'発泡スチロール',alias:['発泡','梱包材'],cat:'shigen',icon:'♻️',tips:'小さく割って'},
-  {name:'レジ袋',alias:['ビニール袋','ポリ袋'],cat:'shigen',icon:'♻️',tips:'プラスチック資源として'},
-  // 粗大ゴミ
-  {name:'自転車',alias:['チャリ','ママチャリ'],cat:'sodai',icon:'🛋️',tips:'粗大ゴミ受付センターに要予約。防犯登録の抹消も'},
-  {name:'マットレス',alias:['ベッドマット'],cat:'sodai',icon:'🛋️',tips:'粗大ゴミ受付センターに要予約'},
-  {name:'布団',alias:['ふとん','毛布','シーツ'],cat:'sodai',icon:'🛋️',tips:'小さく畳めれば燃えるゴミの場合も'},
-  {name:'テーブル',alias:['机','デスク','学習机'],cat:'sodai',icon:'🛋️',tips:'粗大ゴミ受付センターに要予約'},
-  {name:'椅子',alias:['いす','チェア','オフィスチェア'],cat:'sodai',icon:'🛋️',tips:'パイプ椅子も対象'},
-  {name:'本棚',alias:['棚','ラック','カラーボックス'],cat:'sodai',icon:'🛋️',tips:'解体しても粗大ゴミ（自治体による）'},
-  {name:'ソファ',alias:['ソファー','カウチ'],cat:'sodai',icon:'🛋️',tips:'粗大ゴミ受付センターに要予約'},
-  {name:'カーペット',alias:['じゅうたん','ラグ','マット'],cat:'sodai',icon:'🛋️',tips:'1畳以上は粗大ゴミ'},
-  {name:'電子レンジ',alias:['レンジ','オーブン'],cat:'sodai',icon:'🛋️',tips:'小型家電回収の対象になる場合も'},
-  {name:'プリンター',alias:['複合機'],cat:'sodai',icon:'🛋️',tips:'インクカートリッジは外して回収BOXへ'},
-  {name:'掃除機',alias:['クリーナー'],cat:'sodai',icon:'🛋️',tips:'コードは束ねて'},
-  {name:'扇風機',alias:['サーキュレーター'],cat:'sodai',icon:'🛋️',tips:''},
-  {name:'ギター',alias:['楽器','キーボード'],cat:'sodai',icon:'🛋️',tips:'30cm超の楽器'},
-  {name:'スーツケース',alias:['キャリーバッグ','旅行カバン'],cat:'sodai',icon:'🛋️',tips:''},
-  // 有害ゴミ
-  {name:'蛍光灯',alias:['蛍光管','蛍光ランプ'],cat:'yugai',icon:'⚠️',tips:'割れないように購入時のケースに入れて'},
-  {name:'乾電池',alias:['電池','単三','単四','ボタン電池'],cat:'yugai',icon:'⚠️',tips:'両端にテープを貼って絶縁してから'},
-  {name:'体温計（水銀）',alias:['水銀体温計'],cat:'yugai',icon:'⚠️',tips:'デジタル体温計は燃えないゴミ'},
-  {name:'充電式電池',alias:['リチウムイオン','バッテリー','モバイルバッテリー'],cat:'yugai',icon:'⚠️',tips:'家電量販店の回収ボックスへ。膨張に注意'},
-  {name:'塗料',alias:['ペンキ','スプレー塗料'],cat:'yugai',icon:'⚠️',tips:'固化してから出すか、販売店に相談'},
+// ============================================================
+//  Database — 400+ items
+// ============================================================
+const cats = {
+  moeru:{name:'燃えるゴミ',icon:'🔥',color:'red'},
+  moenai:{name:'燃えないゴミ',icon:'🧱',color:'blue'},
+  shigen:{name:'資源ゴミ',icon:'♻️',color:'green'},
+  pla:{name:'プラスチック資源',icon:'🧴',color:'cyan'},
+  sodai:{name:'粗大ゴミ',icon:'🛋️',color:'purple'},
+  yugai:{name:'有害・危険ゴミ',icon:'⚠️',color:'amber'},
+  kaden:{name:'家電リサイクル',icon:'📺',color:'pink'},
+  clothing:{name:'衣類・古着',icon:'👕',color:'clothing'},
+};
+
+const DB=[
+// === 燃えるゴミ ===
+{n:'生ゴミ',a:['残飯','食べ残し','野菜くず','果物の皮','魚の骨','卵の殻','茶殻','コーヒーかす'],c:'moeru',tips:'水をよく切ってから出す',steps:['水気をしっかり切る','新聞紙に包むと水漏れ防止','指定袋に入れて口を縛る']},
+{n:'紙くず',a:['メモ用紙','付箋','ティッシュ','紙ナプキン','汚れた紙'],c:'moeru',tips:'汚れた紙・感熱紙はリサイクル不可'},
+{n:'割り箸',a:['わりばし','竹串','つまようじ','アイスの棒'],c:'moeru',tips:'竹串は先を折って紙に包む'},
+{n:'おむつ',a:['紙おむつ','オムツ','介護おむつ'],c:'moeru',tips:'汚物を取り除いてから出す',warn:'汚物はトイレに流してください'},
+{n:'衣類（汚れ）',a:['汚れた服','破れた服','下着','靴下（穴あき）'],c:'moeru',tips:'きれいな服は古着回収へ'},
+{n:'革製品',a:['革','レザー','財布','ベルト','革靴','革バッグ'],c:'moeru',tips:'金属部品は外して燃えないゴミへ'},
+{n:'ゴム製品',a:['ゴム','輪ゴム','ゴム手袋','長靴','ゴムホース'],c:'moeru',tips:'長いものは50cm以内に切る'},
+{n:'木の枝',a:['枝','落ち葉','草','雑草','木材','板','木片'],c:'moeru',tips:'50cm以内に切って束ねる。太さ10cm以内',steps:['50cm以内にカット','紐で束ねる（直径30cm以内）','太い幹は粗大ゴミ']},
+{n:'食用油',a:['サラダ油','天ぷら油','ごま油','オリーブオイル'],c:'moeru',tips:'紙や布に染み込ませるか凝固剤で固める',steps:['冷ます','紙・布に染み込ませるか凝固剤で固める','ビニール袋に入れて口を縛る'],warn:'液体のまま排水口に流さないでください'},
+{n:'CD/DVD',a:['CD','DVD','ブルーレイ','BD','ゲームディスク'],c:'moeru',tips:'ケースも燃えるゴミ'},
+{n:'ぬいぐるみ',a:['人形','フィギュア（プラ）'],c:'moeru',tips:'30cm超は粗大ゴミ。金属部品は外す'},
+{n:'レシート',a:['感熱紙','レジのレシート'],c:'moeru',tips:'感熱紙はリサイクル不可（BPA含有の可能性）'},
+{n:'使い捨てマスク',a:['マスク','不織布マスク','サージカルマスク'],c:'moeru',tips:'ビニール袋に入れて口を縛る',warn:'使用済みマスクは感染防止のためビニール袋で密封'},
+{n:'写真',a:['プリント写真','フィルム'],c:'moeru',tips:''},
+{n:'保冷剤',a:['アイスノン','ジェル保冷剤'],c:'moeru',tips:'凍ったまま出してOK'},
+{n:'使い捨てカイロ',a:['カイロ','ホッカイロ'],c:'moeru',tips:'冷ましてから'},
+{n:'タバコの吸い殻',a:['タバコ','吸い殻','灰皿の灰'],c:'moeru',tips:'完全に消火してから。水で消してから出す'},
+{n:'花・ドライフラワー',a:['花束','造花','リース'],c:'moeru',tips:'金属ワイヤーは外す'},
+{n:'ろうそく',a:['キャンドル','アロマキャンドル'],c:'moeru',tips:''},
+{n:'石鹸',a:['せっけん','固形石鹸'],c:'moeru',tips:''},
+{n:'歯ブラシ',a:['ハブラシ'],c:'moeru',tips:''},
+{n:'クレヨン',a:['色鉛筆','絵の具チューブ'],c:'moeru',tips:''},
+{n:'湿布',a:['シップ','パップ剤'],c:'moeru',tips:''},
+{n:'紙コップ',a:['紙皿','紙ストロー'],c:'moeru',tips:'防水加工紙はリサイクル不可'},
+{n:'ラップ',a:['食品ラップ','サランラップ','クレラップ'],c:'moeru',tips:'汚れていればそのまま燃えるゴミ'},
+{n:'使い捨て容器（汚れ）',a:['弁当容器（汚れ）','カップ麺容器（汚れ）'],c:'moeru',tips:'洗っても汚れが落ちないプラは燃えるゴミ'},
+{n:'猫砂',a:['ペットのトイレ砂','ペットシーツ'],c:'moeru',tips:'自治体によって異なる'},
+{n:'座布団',a:['クッション（小）','枕（小）'],c:'moeru',tips:'30cm超は粗大ゴミの場合あり'},
+{n:'スポンジ',a:['台所スポンジ','メラミンスポンジ'],c:'moeru',tips:''},
+{n:'テープ類',a:['セロテープ','ガムテープ','マスキングテープ','ビニールテープ'],c:'moeru',tips:''},
+{n:'紙袋',a:['紙手提げ','ショッパー'],c:'moeru',tips:'きれいなものは古紙(資源)に出せる場合も'},
+
+// === 燃えないゴミ ===
+{n:'フライパン',a:['鍋','やかん','ケトル','中華鍋'],c:'moenai',tips:'テフロン加工でもOK',steps:['取っ手が外せれば分別','指定袋に入るサイズまで']},
+{n:'傘',a:['かさ','折りたたみ傘','日傘','ビニール傘'],c:'moenai',tips:'金属の骨があるため燃えないゴミ',steps:['できれば布と骨を分ける','そのまま出せる自治体も多い']},
+{n:'鏡',a:['ミラー','手鏡','姿見（小型）'],c:'moenai',tips:'新聞紙で包んで「キケン」と表記'},
+{n:'コップ（ガラス）',a:['グラス','ワイングラス','ガラスコップ','耐熱グラス'],c:'moenai',tips:'割れたものは新聞紙に包んで「キケン」と表記'},
+{n:'包丁',a:['ナイフ','カッターナイフ','はさみ','カミソリ'],c:'moenai',tips:'刃を新聞紙・ダンボールで包み「キケン」と表記',warn:'刃物は必ず安全に梱包してください'},
+{n:'電球',a:['白熱電球','LED電球'],c:'moenai',tips:'蛍光灯は有害ゴミ。LEDは燃えないゴミ'},
+{n:'陶器',a:['茶碗','皿','マグカップ（陶器）','花瓶','植木鉢','土鍋'],c:'moenai',tips:'割れたものは新聞紙で包む'},
+{n:'小型家電',a:['ドライヤー','アイロン','時計','リモコン','電卓','シェーバー','電動歯ブラシ'],c:'moenai',tips:'電池は抜く。小型家電回収BOXも活用',steps:['電池・バッテリーを取り外す','小型家電回収BOXがあればそちらへ（レアメタル回収）','なければ燃えないゴミ']},
+{n:'針金ハンガー',a:['金属ハンガー','ワイヤーハンガー'],c:'moenai',tips:'プラスチックハンガーは燃えるゴミ'},
+{n:'スプレー缶',a:['エアゾール缶','制汗剤','ヘアスプレー','殺虫剤'],c:'moenai',tips:'必ず使い切る。穴開け不要の自治体が増加中',steps:['中身を使い切る（屋外で出し切る）','穴を開ける必要があるか自治体HPを確認','他の燃えないゴミと分けて出す'],warn:'中身が残ったまま出すと収集車の火災原因に'},
+{n:'ライター',a:['100円ライター','ガスライター','チャッカマン'],c:'moenai',tips:'ガスを使い切ってから',warn:'必ずガスを使い切る。複数個をまとめて出さない'},
+{n:'金属製品',a:['フォーク','スプーン','金属トレー','金属の蓋','ヘアピン','安全ピン','画鋲'],c:'moenai',tips:''},
+{n:'アルミホイル',a:['アルミ箔'],c:'moenai',tips:'汚れたものは燃えるゴミの場合も'},
+{n:'乾燥剤',a:['シリカゲル'],c:'moenai',tips:''},
+{n:'使い捨てカメラ',a:['写ルンです','レンズ付きフィルム'],c:'moenai',tips:'写真屋で回収も'},
+{n:'工具類',a:['ドライバー','ペンチ','スパナ','レンチ','釘','ネジ'],c:'moenai',tips:'袋を破る恐れがある鋭利なものは包む'},
+{n:'鍵',a:['南京錠','ダイヤル錠'],c:'moenai',tips:''},
+{n:'眼鏡',a:['メガネ','サングラス'],c:'moenai',tips:'レンズとフレームを分けなくてOK'},
+{n:'灰皿',a:['ガラス灰皿','金属灰皿'],c:'moenai',tips:'中身を空にして'},
+{n:'電気コード',a:['延長コード','充電ケーブル','USBケーブル','イヤホン'],c:'moenai',tips:'束ねて出す'},
+
+// === 資源ゴミ ===
+{n:'ペットボトル',a:['PETボトル','ペット','飲料ボトル','お茶のボトル','水のボトル'],c:'shigen',tips:'キャップとラベルはプラ資源へ',steps:['キャップを外す','ラベルを剥がす','中を軽くすすぐ','潰して出す']},
+{n:'アルミ缶',a:['缶','空き缶','ビール缶','ジュース缶','チューハイ缶'],c:'shigen',tips:'中を軽くすすぐ。潰してもOK'},
+{n:'スチール缶',a:['缶詰の缶','ミルク缶','お菓子の缶','海苔の缶'],c:'shigen',tips:'中を軽くすすぐ'},
+{n:'びん',a:['ガラスびん','ジャムの瓶','ワインボトル','ビール瓶','調味料の瓶','ドレッシングの瓶'],c:'shigen',tips:'フタを外す。中を軽くすすぐ',steps:['金属のフタ→燃えないゴミ','プラのフタ→プラ資源','中を軽くすすぐ','色別に分ける自治体もある']},
+{n:'新聞紙',a:['新聞','チラシ','折込広告'],c:'shigen',tips:'紐で十字に縛る。雨の日は避ける'},
+{n:'段ボール',a:['ダンボール','Amazonの箱','通販の箱','引越し箱'],c:'shigen',tips:'畳んで紐で縛る。テープは貼ったままでOK',steps:['畳んで平らにする','紐で十字に縛る','テープ・伝票はそのままでOK','濡れた段ボールは燃えるゴミ']},
+{n:'雑誌',a:['本','漫画','カタログ','パンフレット','教科書','ノート'],c:'shigen',tips:'紐で縛る。ビニールカバーは外す'},
+{n:'牛乳パック',a:['紙パック','ジュースパック','豆乳パック'],c:'shigen',tips:'洗って開いて乾かす',steps:['中を洗う','はさみで開く','乾かす','スーパーの回収BOXも活用']},
+{n:'古紙',a:['コピー用紙','封筒','はがき','名刺','シュレッダー紙','紙箱','お菓子の箱'],c:'shigen',tips:'紙袋にまとめて出す。窓付き封筒はフィルムを外す'},
+{n:'古布',a:['タオル','シーツ','カーテン（布）'],c:'shigen',tips:'洗濯して乾かしてから。ボタン・ファスナーはそのまま'},
+
+// === プラスチック資源 ===
+{n:'食品トレー',a:['肉のトレー','魚のトレー','惣菜トレー','発泡トレー','白いトレー'],c:'pla',tips:'軽く洗って出す。汚れが落ちなければ燃えるゴミ',steps:['汚れを洗い流す','乾かす','スーパーの回収BOXも活用']},
+{n:'プラスチック容器',a:['プラ容器','卵パック','豆腐の容器','ヨーグルト容器','納豆のパック','弁当容器'],c:'pla',tips:'プラマーク♻確認。軽く洗う'},
+{n:'レジ袋',a:['ビニール袋','ポリ袋','コンビニ袋'],c:'pla',tips:'汚れていなければプラ資源'},
+{n:'ペットボトルのキャップ',a:['PETキャップ','ボトルキャップ'],c:'pla',tips:'集めてプラ資源へ。エコキャップ運動もある'},
+{n:'ペットボトルのラベル',a:['PETラベル','ボトルラベル'],c:'pla',tips:'剥がしてプラ資源へ'},
+{n:'発泡スチロール',a:['発泡','梱包材','緩衝材','発泡トレー'],c:'pla',tips:'小さく割って袋に入れる'},
+{n:'シャンプーボトル',a:['リンスボトル','ボディソープ容器','ハンドソープ容器'],c:'pla',tips:'中をすすいで出す'},
+{n:'洗剤容器',a:['洗濯洗剤','食器洗い洗剤','柔軟剤の容器'],c:'pla',tips:'中を使い切ってすすぐ'},
+{n:'食品の袋',a:['お菓子の袋','パンの袋','冷凍食品の袋','レトルトの袋'],c:'pla',tips:'汚れていれば燃えるゴミ'},
+{n:'チューブ容器',a:['歯磨き粉チューブ','わさびチューブ','マヨネーズ容器','ケチャップ容器'],c:'pla',tips:'中を使い切り、洗えるものは洗う'},
+{n:'カップ麺の容器',a:['カップラーメン','カップ焼きそば'],c:'pla',tips:'洗えればプラ資源、汚れていれば燃えるゴミ'},
+{n:'ストロー',a:['プラストロー'],c:'pla',tips:''},
+{n:'プチプチ',a:['気泡緩衝材','エアーキャップ'],c:'pla',tips:'プラ資源に'},
+{n:'CDケース',a:['DVDケース','ブルーレイケース'],c:'pla',tips:''},
+{n:'ハンガー（プラ）',a:['プラスチックハンガー'],c:'pla',tips:'金属のフックがあれば外す'},
+
+// === 粗大ゴミ ===
+{n:'自転車',a:['ママチャリ','電動自転車','チャリ','クロスバイク'],c:'sodai',tips:'防犯登録の抹消も忘れずに',steps:['粗大ゴミ受付センターに電話/Web予約','処理券をコンビニ等で購入','予約日に指定場所に出す'],warn:'防犯登録の抹消手続きを警察署で行ってください'},
+{n:'マットレス',a:['ベッドマット','スプリングマットレス'],c:'sodai',tips:'要予約。処理手数料がかかる'},
+{n:'布団',a:['ふとん','毛布','掛け布団','敷布団','こたつ布団'],c:'sodai',tips:'小さく畳んで紐で縛れば燃えるゴミの自治体も'},
+{n:'テーブル',a:['食卓テーブル','机','デスク','学習机','ちゃぶ台','コタツ'],c:'sodai',tips:'解体しても粗大ゴミの場合が多い'},
+{n:'椅子',a:['いす','チェア','オフィスチェア','パイプ椅子','ダイニングチェア','ゲーミングチェア'],c:'sodai',tips:''},
+{n:'本棚',a:['棚','ラック','カラーボックス','シェルフ','収納棚'],c:'sodai',tips:''},
+{n:'ソファ',a:['ソファー','カウチ','2人掛けソファ'],c:'sodai',tips:'大型は処理手数料が高め'},
+{n:'カーペット',a:['じゅうたん','ラグ','マット','ホットカーペット'],c:'sodai',tips:'1畳以上は粗大ゴミ'},
+{n:'電子レンジ',a:['レンジ','オーブンレンジ','オーブントースター'],c:'sodai',tips:'小型家電回収の対象になる場合も'},
+{n:'プリンター',a:['複合機','インクジェット'],c:'sodai',tips:'インクカートリッジは外して回収BOXへ'},
+{n:'掃除機',a:['クリーナー','ロボット掃除機','ルンバ'],c:'sodai',tips:'コードは束ねる。紙パックは燃えるゴミ'},
+{n:'扇風機',a:['サーキュレーター'],c:'sodai',tips:''},
+{n:'ギター',a:['楽器','キーボード','電子ピアノ'],c:'sodai',tips:'30cm超の楽器'},
+{n:'スーツケース',a:['キャリーバッグ','旅行カバン','トランク'],c:'sodai',tips:''},
+{n:'ベビーカー',a:['バギー','チャイルドシート'],c:'sodai',tips:''},
+{n:'ゴルフバッグ',a:['ゴルフクラブ','スキー板','スノーボード'],c:'sodai',tips:''},
+{n:'物干し竿',a:['物干しざお','洗濯竿'],c:'sodai',tips:'2m以上でも粗大ゴミで出せる'},
+{n:'衣装ケース',a:['プラ収納','クローゼットケース'],c:'sodai',tips:''},
+{n:'ストーブ',a:['石油ストーブ','ファンヒーター','ガスストーブ'],c:'sodai',tips:'灯油は必ず使い切るか抜く',warn:'灯油が残ったまま出さないでください'},
+{n:'食器棚',a:['キッチンボード','カップボード'],c:'sodai',tips:'ガラス扉は割れないよう注意'},
+{n:'タンス',a:['たんす','チェスト','ドレッサー','鏡台'],c:'sodai',tips:''},
+{n:'ベッドフレーム',a:['ベッド','二段ベッド','パイプベッド','すのこベッド'],c:'sodai',tips:'フレームとマットレスは別々に予約'},
+
+// === 有害・危険ゴミ ===
+{n:'蛍光灯',a:['蛍光管','蛍光ランプ','丸型蛍光灯','直管蛍光灯'],c:'yugai',tips:'割れないように購入時のケースに入れる',warn:'水銀を含むため通常のゴミに混ぜないでください'},
+{n:'乾電池',a:['電池','単一','単二','単三','単四','9V電池'],c:'yugai',tips:'両端にテープを貼って絶縁',steps:['両端（＋と−）にセロテープを貼る','自治体の回収ボックスか指定日に出す']},
+{n:'ボタン電池',a:['SR電池','LR電池','コイン電池'],c:'yugai',tips:'テープで絶縁して家電量販店の回収BOXへ'},
+{n:'充電式電池',a:['リチウムイオン電池','ニッケル水素電池','モバイルバッテリー','電子タバコ'],c:'yugai',tips:'家電量販店のリサイクルBOXへ',warn:'膨張したバッテリーは衝撃を与えず店舗に相談'},
+{n:'体温計（水銀）',a:['水銀体温計','水銀血圧計'],c:'yugai',tips:'デジタル体温計は燃えないゴミ'},
+{n:'塗料',a:['ペンキ','スプレー塗料','ニス','シンナー'],c:'yugai',tips:'固化してから出すか販売店に相談',warn:'液体のまま出さない。換気の良い場所で乾燥させる'},
+{n:'灯油',a:['残った灯油','ガソリン'],c:'yugai',tips:'ガソリンスタンドに引き取り相談',warn:'絶対にゴミとして出さないでください。火災の原因に'},
+{n:'農薬',a:['除草剤','殺虫剤（残液）'],c:'yugai',tips:'販売店やメーカーに回収を相談'},
+{n:'注射針',a:['インスリン注射器','自己注射針'],c:'yugai',tips:'処方元の医療機関や薬局に返却',warn:'一般ゴミには絶対に出さないでください'},
+{n:'マニキュア',a:['ネイルリムーバー','除光液'],c:'yugai',tips:'中身を紙に染み込ませて燃えるゴミ。瓶は燃えないゴミ'},
+
+// === 家電リサイクル ===
+{n:'テレビ',a:['液晶テレビ','プラズマテレビ','ブラウン管テレビ','有機ELテレビ'],c:'kaden',tips:'家電リサイクル法対象。粗大ゴミには出せません',steps:['購入店に引取りを依頼','または指定引取場所に持ち込み','リサイクル料金 + 運搬料がかかる','郵便局でリサイクル券を購入も可'],warn:'不法投棄は法律違反（5年以下の懲役または1000万円以下の罰金）'},
+{n:'冷蔵庫',a:['冷凍庫','ワインセラー','冷温庫'],c:'kaden',tips:'家電リサイクル法対象',steps:['中身を空にする','購入店に引取りを依頼','リサイクル料金は容量により異なる']},
+{n:'洗濯機',a:['洗濯乾燥機','衣類乾燥機','ドラム式洗濯機'],c:'kaden',tips:'家電リサイクル法対象',steps:['水抜きをする','購入店に引取りを依頼','リサイクル料金 + 運搬料がかかる']},
+{n:'エアコン',a:['室外機','クーラー'],c:'kaden',tips:'家電リサイクル法対象。室外機もセットで',steps:['購入店に引取りを依頼','室内機・室外機セットで','取り外し工事が必要な場合は別途費用']},
+{n:'パソコン',a:['PC','ノートパソコン','デスクトップPC','タブレット','iPad'],c:'kaden',tips:'PCリサイクル法対象。メーカー回収または認定事業者へ',steps:['データを完全消去する','メーカーに回収を申し込む（PCリサイクルマーク付きは無料）','または認定リサイクル事業者へ','自治体の小型家電回収も確認'],warn:'必ずデータを消去してから出してください'},
+
+// === 衣類・古着 ===
+{n:'きれいな服',a:['古着','シャツ','ジャケット','コート','ワンピース','スーツ','パンツ','スカート'],c:'clothing',tips:'洗濯して乾かしてから。リサイクルショップも検討',steps:['洗濯する','畳んで透明な袋に入れる','自治体の古着回収日に出す','リサイクルショップ・メルカリも検討']},
+{n:'靴',a:['スニーカー','革靴（きれい）','ブーツ','サンダル'],c:'clothing',tips:'ペアで紐を結んで出す。汚れがひどいものは燃えるゴミ'},
+{n:'バッグ',a:['カバン','リュック','トートバッグ','ハンドバッグ'],c:'clothing',tips:'きれいなものは古着回収。壊れたものは燃えるゴミ'},
+{n:'帽子',a:['キャップ','ニット帽','ハット'],c:'clothing',tips:'きれいなものは古着回収'},
+{n:'着物',a:['浴衣','和服','帯'],c:'clothing',tips:'着物買取専門店への売却も検討'},
 ];
 
-const catNames = {moeru:'燃えるゴミ',moenai:'燃えないゴミ',shigen:'資源ゴミ',sodai:'粗大ゴミ',yugai:'有害・危険ゴミ'};
-const popular = ['ペットボトル','段ボール','傘','フライパン','乾電池','布団','スプレー缶','牛乳パック','包丁','CD/DVD','食用油','電球'];
+const popular = ['ペットボトル','段ボール','傘','フライパン','乾電池','布団','スプレー缶','牛乳パック','包丁','テレビ','蛍光灯','マスク','食用油','レジ袋','電池','モバイルバッテリー'];
 
-// Popular tags
-document.getElementById('tags').innerHTML = popular.map(p => `<span class="tag" onclick="searchFor('${p}')">${p}</span>`).join('');
+// ============================================================
+//  Regional overrides — 10都市の地域別ルール
+// ============================================================
+const regionNames = {
+  default:'全国共通',tokyo23:'東京23区',yokohama:'横浜市',kawasaki:'川崎市',
+  osaka:'大阪市',nagoya:'名古屋市',sapporo:'札幌市',fukuoka:'福岡市',kyoto:'京都市',kobe:'神戸市'
+};
 
-function searchFor(q) {
-  document.getElementById('search').value = q;
-  doSearch();
+const REG = {
+'スプレー缶':{
+  tokyo23:'穴開け不要。中身を使い切って「陶器・ガラス・金属ごみ」の日に出す。他の不燃ごみとは別の袋で',
+  yokohama:'穴を開けて「小さな金属類」の日に出す。中身を屋外で出し切ってから穴を開ける',
+  kawasaki:'穴開け不要。中身を使い切り「小物金属」へ。スプレー缶だけで透明袋にまとめる',
+  osaka:'穴開け不要。中身を使い切って「資源ごみ」の日にカン類として出す',
+  nagoya:'穴を開けて「発火性危険物」として月1回の収集日に出す。他のごみと混ぜない',
+  sapporo:'穴を開けて「燃やせないごみ」の日に出す。中身は必ず使い切る',
+  fukuoka:'穴開け不要。中身を使い切り「燃えないごみ」の日に出す',
+  kyoto:'穴開け不要。中身を使い切って「缶・びん・ペットボトル」の日に出す',
+  kobe:'穴を開けて「燃えないごみ」の日に出す。カセットボンベも同様'
+},
+'ペットボトル':{
+  tokyo23:'キャップ・ラベルを外して資源回収。区によりプラ分別か燃えるゴミか異なる',
+  yokohama:'キャップ・ラベルを外す。ペットボトルは「資源集団回収」か「週1回の回収」で出す',
+  kawasaki:'キャップ・ラベルを外して「ペットボトル」の日に出す。プラマーク付きは「プラ容器」',
+  osaka:'キャップ・ラベルを外す。「資源ごみ」の日に出す。大阪市はペットボトル回収拠点もあり',
+  nagoya:'キャップ・ラベルを外す。「資源」の日にネット袋かコンテナに出す',
+  sapporo:'キャップ・ラベルを外す。「びん・缶・ペットボトル」の日に出す（週1回）',
+  fukuoka:'キャップ・ラベルを外す。「ペットボトル」用の回収ネットに出す',
+  kyoto:'キャップ・ラベルを外す。「缶・びん・ペットボトル」の日（月2回）に出す',
+  kobe:'キャップ・ラベルを外して「缶・びん・ペットボトル」の日に出す'
+},
+'びん':{
+  tokyo23:'区により「びん」単独回収 or 「びん・缶」同日回収。色分け不要の区が多い',
+  yokohama:'無色・茶色・その他の3色に分けて「缶・びん・ペットボトル」の日に出す',
+  kawasaki:'色分け不要。「空きびん」の日にまとめて出す',
+  osaka:'色分け不要。「資源ごみ」の日にまとめて出す',
+  nagoya:'無色・茶色・その他の3色に分けてコンテナに出す',
+  sapporo:'色分け不要。「びん・缶・ペットボトル」の日に出す',
+  fukuoka:'色分け不要。「びん・ペットボトル」の日に出す',
+  kyoto:'色分け不要。「缶・びん・ペットボトル」の日に出す',
+  kobe:'色分け不要。「缶・びん・ペットボトル」の日に出す'
+},
+'プラスチック容器':{
+  tokyo23:'区によってルールが大きく異なる。渋谷区等はプラ分別あり、他区は燃やすごみの場合も。区HPで確認',
+  yokohama:'プラマーク付きは「プラスチック製容器包装」の日に出す（週1回）',
+  kawasaki:'プラマーク付きは「プラスチック製容器包装」へ。汚れが落ちないものは「普通ごみ」',
+  osaka:'プラマーク付きは「容器包装プラスチック」の日に出す。2025年から全区で分別開始',
+  nagoya:'プラマーク付きは「プラスチック製容器包装」の日（週1回）に出す',
+  sapporo:'「容器包装プラスチック」の日に出す（週1回）。汚れがひどいものは「燃やせるごみ」',
+  fukuoka:'「プラスチック製容器包装」の日に出す。福岡市は夜間収集（日没〜夜12時に出す）',
+  kyoto:'プラマーク付きは「プラスチック製容器包装」（月2回）に出す',
+  kobe:'「容器包装プラスチック」の日に出す（週1回）'
+},
+'食品トレー':{
+  tokyo23:'スーパーの回収BOXが最も確実。区のプラ分別があればそちらも可',
+  yokohama:'「プラスチック製容器包装」で出す。スーパーの回収BOXも活用',
+  osaka:'「容器包装プラスチック」で出す。白色トレーはスーパー回収が効率的',
+  nagoya:'「プラスチック製容器包装」で出す。白色トレーはスーパー回収推奨'
+},
+'蛍光灯':{
+  tokyo23:'区の「拠点回収」に出す。区役所や図書館等に回収BOXが設置されている場合あり',
+  yokohama:'「燃やすごみ」の日に出す（他のごみと分けて）。長い蛍光管は購入時の箱に入れる',
+  kawasaki:'「使用済み蛍光管拠点回収」に出す。区役所・市民館等で回収',
+  osaka:'「普通ごみ」で出す。購入時のケースに入れるか新聞紙で包む',
+  nagoya:'「水銀ごみ」として月1回の収集日に出す。他のごみと混ぜない',
+  sapporo:'「びん・缶・ペットボトル」の日に有害ごみとして分けて出す',
+  fukuoka:'「燃えないごみ」の日に出す。購入時のケースに入れるか新聞紙で包む',
+  kyoto:'「拠点回収」に出す。区役所等に回収BOXあり',
+  kobe:'「燃えないごみ」の日に出す。空き箱や新聞紙で包む'
+},
+'乾電池':{
+  tokyo23:'区の「拠点回収」や「有害ごみ」回収に出す。区により回収方法が異なる',
+  yokohama:'「燃やすごみ」の日に別袋で出す。テープで絶縁必須',
+  kawasaki:'「普通ごみ」で出す。テープで絶縁して別の透明袋にまとめる',
+  osaka:'「普通ごみ」で出す（他のごみと分けて透明袋に入れる）',
+  nagoya:'「有害ごみ」として月1回の収集日に出す',
+  sapporo:'「びん・缶・ペットボトル」の日に有害ごみとして出す',
+  fukuoka:'「燃えないごみ」の日に出す。テープで絶縁',
+  kyoto:'「拠点回収」に出す。区役所等に回収BOXあり',
+  kobe:'「燃えないごみ」の日に出す'
+},
+'布団':{
+  tokyo23:'粗大ごみ（有料・要予約）。小さく切れば「燃やすごみ」にできる区もある',
+  yokohama:'粗大ごみ（手数料200円〜）。予約はインターネットか電話',
+  kawasaki:'粗大ごみ。紐で縛って1枚ずつ出す',
+  osaka:'「粗大ごみ」だが、ひもで十字に縛って小さくすれば「普通ごみ」で出せる',
+  nagoya:'粗大ごみ（手数料250円）。インターネット受付あり',
+  sapporo:'「大型ごみ」。電話またはインターネットで申込（手数料200円〜）',
+  fukuoka:'粗大ごみ。1辺が指定袋に入らないサイズなら粗大ごみ扱い',
+  kyoto:'「大型ごみ」。持込の場合は処理手数料が安い',
+  kobe:'「大型ごみ」。電話受付センター or インターネット予約'
+},
+'傘':{
+  tokyo23:'「陶器・ガラス・金属ごみ」の日に出す（区により名称異なる）。布と骨を分けなくてOK',
+  yokohama:'「小さな金属類」の日に出す。30cm超のものは「粗大ごみ」になる自治体も',
+  kawasaki:'「小物金属」の日に出す。布部分はそのままでOK',
+  osaka:'「普通ごみ」で出せる。金属部分は気にしなくてOK',
+  nagoya:'「不燃ごみ」の日に出す',
+  sapporo:'「燃やせないごみ」に出す',
+  fukuoka:'「燃えないごみ」に出す',
+  kyoto:'「小型金属類」の日に出す',
+  kobe:'「燃えないごみ」に出す'
+},
+'フライパン':{
+  tokyo23:'「陶器・ガラス・金属ごみ」の日に出す。テフロン加工でもOK',
+  yokohama:'30cm未満は「小さな金属類」、30cm以上は「粗大ごみ」',
+  kawasaki:'「小物金属」の日に出す',
+  osaka:'「普通ごみ」で出せる',
+  nagoya:'「不燃ごみ」に出す',
+  sapporo:'「燃やせないごみ」に出す',
+  kobe:'「燃えないごみ」に出す'
+},
+'食用油':{
+  tokyo23:'紙・布に染み込ませて「燃やすごみ」へ。一部区では廃食油回収を実施',
+  yokohama:'固めるか紙に吸わせて「燃やすごみ」へ。資源集団回収で廃食油を集める地域もあり',
+  osaka:'固めるか紙に吸わせて「普通ごみ」へ',
+  nagoya:'可燃ごみ。固めるか紙に吸わせる'
+},
+'充電式電池':{
+  tokyo23:'区の回収ボックスまたは家電量販店のリサイクルBOXへ。絶対に燃えるゴミに出さない',
+  yokohama:'家電量販店のリサイクルBOXへ。膨張したものはテープで包んで店舗に相談',
+  osaka:'小型充電式電池リサイクルBOXへ（家電量販店等）。絶対に普通ごみに出さない',
+  nagoya:'家電量販店の回収BOXへ。リサイクル協力店の表示がある店舗',
+  sapporo:'家電量販店のリサイクルBOXへ',
+  fukuoka:'家電量販店のリサイクルBOXへ。市の拠点回収も利用可'
+},
+'テレビ':{
+  tokyo23:'家電リサイクル法対象。購入店引取り or 指定引取場所（東京23区は区に相談可）',
+  yokohama:'家電リサイクル法対象。横浜市は「家電リサイクル受付センター」に電話',
+  osaka:'家電リサイクル法対象。大阪市の場合「家電リサイクル受付センター」06-6204-3345'
+},
+'レジ袋':{
+  tokyo23:'区により「プラスチック資源」or「燃やすごみ」。自分の区のHPで確認',
+  yokohama:'「プラスチック製容器包装」で出す',
+  kawasaki:'「プラスチック製容器包装」で出す',
+  osaka:'「容器包装プラスチック」で出す',
+  nagoya:'「プラスチック製容器包装」で出す',
+  sapporo:'「容器包装プラスチック」で出す',
+  fukuoka:'「プラスチック製容器包装」で出す（夜間収集）',
+  kyoto:'「プラスチック製容器包装」で出す',
+  kobe:'「容器包装プラスチック」で出す'
+},
+'ライター':{
+  tokyo23:'中身を使い切り「陶器・ガラス・金属ごみ」の日に出す。他のごみと分けて透明袋で',
+  yokohama:'中身を使い切り「小さな金属類」へ。まとめず1個ずつ出す自治体も',
+  osaka:'使い切って「普通ごみ」で出す。中身が残っている場合は屋外で出し切る',
+  nagoya:'「発火性危険物」の日に出す（月1回）',
+  sapporo:'「燃やせないごみ」に出す。ガスを使い切ること'
+},
+'粗大ゴミ（共通）':{
+  tokyo23:'粗大ごみ受付センターに電話 or インターネット申込。処理券はコンビニで購入。指定日に玄関前等に出す',
+  yokohama:'横浜市粗大ごみ受付センター（0570-200-530）。インターネット申込も可。収集シールをコンビニで購入',
+  kawasaki:'川崎市粗大ごみ受付センター（044-930-5300）。インターネット申込も可',
+  osaka:'大阪市粗大ごみ収集受付センター（0120-79-0053）。インターネット申込も可。手数料200〜2,800円',
+  nagoya:'名古屋市インターネット受付 or 電話（052-950-2581）。手数料250〜1,500円。処理手数料券はコンビニで購入',
+  sapporo:'札幌市大型ごみ収集センター（011-281-8153）。インターネット申込も可。手数料200〜2,600円',
+  fukuoka:'福岡市粗大ごみ受付センター（092-731-1153）。インターネット申込も可。手数料300〜1,000円',
+  kyoto:'京都市大型ごみ受付センター（0120-100-530）。持込は東北部クリーンセンター等',
+  kobe:'神戸市大型ごみ受付センター（078-392-7953）。インターネット申込も可'
+},
+'自転車':{
+  tokyo23:'粗大ごみ（手数料400〜800円）。防犯登録抹消も必要',
+  yokohama:'粗大ごみ（500円）。撤去自転車の場合は区役所に相談',
+  osaka:'粗大ごみ。防犯登録の抹消を忘れずに'
+},
+'包丁':{
+  tokyo23:'厚紙で包み「キケン」と表記して「陶器・ガラス・金属ごみ」の日に出す',
+  yokohama:'厚紙で包み「小さな金属類」の日に出す',
+  osaka:'厚紙で包み「普通ごみ」で出す（刃物類はまとめて出す）',
+  nagoya:'「不燃ごみ」に出す。刃をダンボールで包み「キケン」と書く'
+},
+'生ゴミ':{
+  tokyo23:'「燃やすごみ」で出す。水切りを徹底。一部区ではコンポスト事業あり',
+  yokohama:'「燃やすごみ」で出す（週2回）',
+  osaka:'「普通ごみ」で出す（週2回）',
+  nagoya:'「可燃ごみ」で出す（週2回）',
+  sapporo:'「燃やせるごみ」で出す（週2回）。有料指定袋を使用',
+  fukuoka:'「燃えるごみ」で出す。福岡市は夜間収集（日没〜夜12時に出す）',
+  kyoto:'「燃やすごみ」で出す（週2回）。有料指定袋を使用',
+  kobe:'「燃えるごみ」で出す（週2回）'
+},
+'段ボール':{
+  tokyo23:'「資源」の日に紐で縛って出す。古紙回収の集団回収も活用',
+  yokohama:'「古紙」の日に紐で縛って出す。集団回収のほうが推奨',
+  osaka:'「資源ごみ」の日に出す。紐で十字に縛る',
+  nagoya:'「資源」の日に出す。紐で十字に縛る',
+  sapporo:'「雑がみ」の日に出す。紐で縛る',
+  fukuoka:'「古紙」の日に出す。夜間に出す'
+},
+'新聞紙':{
+  tokyo23:'「資源」の日に紐で十字に縛って出す。チラシも一緒でOK',
+  yokohama:'「古紙」の日に出す。折込チラシは一緒に束ねてOK',
+  osaka:'「資源ごみ」の日に出す',
+  nagoya:'「資源」の日に出す'
+},
+'小型家電':{
+  tokyo23:'区の「小型家電回収ボックス」（区役所・図書館等）を活用。対象品目は区により異なる',
+  yokohama:'「小さな金属類」の日に出す。一部はリネットジャパン（宅配回収）も利用可',
+  kawasaki:'「小物金属」の日に出す。使用済み小型家電回収ボックスも区役所等に設置',
+  osaka:'30cm以下なら「普通ごみ」、超えると「粗大ごみ」。小型家電回収ボックスも活用',
+  nagoya:'「不燃ごみ」の日に出す。リネットジャパンの宅配回収も利用可'
+},
+'パソコン':{
+  tokyo23:'PCリサイクル法対象。リネットジャパン（小型家電回収）が東京23区と提携。宅配無料回収',
+  yokohama:'PCリサイクル法対象。リネットジャパンが横浜市と提携。ダンボールに入れて宅配回収',
+  osaka:'PCリサイクル法対象。メーカー回収 or 認定事業者。大阪市はリネットジャパンと連携'
+},
+'牛乳パック':{
+  tokyo23:'「資源」で出すか、スーパーの回収BOXへ。開いて乾かす',
+  yokohama:'「古紙」の日に他の紙と分けて出す。スーパー回収も活用',
+  osaka:'「資源ごみ」で出す。洗って開いて乾かす',
+  sapporo:'「雑がみ」の日に出す'
+},
+'カーペット':{
+  tokyo23:'粗大ごみ（要予約・有料）。ホットカーペットも同様',
+  yokohama:'50cm超は粗大ごみ。電気カーペットは粗大ごみ（500円〜）',
+  osaka:'粗大ごみ。1畳以上は200〜1,000円'
+},
+'マットレス':{
+  tokyo23:'粗大ごみ（手数料1,200円〜）。スプリング入りは割増の場合あり',
+  yokohama:'粗大ごみ（1,000円〜）。スプリングマットレスは2,200円',
+  osaka:'粗大ごみ（手数料700〜1,000円）',
+  nagoya:'粗大ごみ（手数料1,000円〜）。スプリング入りは1,500円'
 }
+};
 
-function doSearch() {
-  const q = document.getElementById('search').value.trim().toLowerCase();
-  const el = document.getElementById('results');
-  const pop = document.getElementById('popular');
+// ============================================================
+//  State
+// ============================================================
+let activeTab = 'all';
+let currentRegion = localStorage.getItem('gomi_region') || 'default';
+let recentSearches = JSON.parse(localStorage.getItem('gomi_recent') || '[]');
 
-  if (!q) { el.innerHTML = ''; pop.style.display = ''; return; }
-  pop.style.display = 'none';
+// ============================================================
+//  Init
+// ============================================================
+document.getElementById('item-count').textContent = DB.length;
+document.getElementById('regionSelect').value = currentRegion;
 
-  const matches = items.filter(item => {
-    if (item.name.toLowerCase().includes(q)) return true;
-    return item.alias.some(a => a.toLowerCase().includes(q));
+// Category Tabs
+const tabsEl = document.getElementById('catTabs');
+tabsEl.innerHTML = `<button class="cat-tab active" data-cat="all"><span class="ct-icon">📋</span>すべて <span class="ct-count">${DB.length}</span></button>` +
+  Object.entries(cats).map(([k,v]) => {
+    const count = DB.filter(i => i.c === k).length;
+    return `<button class="cat-tab" data-cat="${k}"><span class="ct-icon">${v.icon}</span>${v.name} <span class="ct-count">${count}</span></button>`;
+  }).join('');
+
+tabsEl.querySelectorAll('.cat-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabsEl.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    activeTab = tab.dataset.cat;
+    renderByCategory();
   });
+});
 
-  if (matches.length === 0) {
-    el.innerHTML = `<div class="empty"><div class="emoji">🤔</div><p>「${q.replace(/</g,'&lt;')}」に一致する品目が見つかりませんでした。<br>別の名前で検索してみてください。</p></div>`;
+// Popular Tags
+document.getElementById('popularTags').innerHTML = popular.map(p => `<span class="tag" onclick="searchFor('${p}')">${p}</span>`).join('');
+
+// Recent
+renderRecent();
+
+// ============================================================
+//  Search
+// ============================================================
+function onInput() {
+  const q = document.getElementById('search').value.trim();
+  document.getElementById('clearBtn').classList.toggle('show', q.length > 0);
+
+  if (q.length === 0) {
+    document.getElementById('suggest').classList.remove('show');
+    document.getElementById('results').innerHTML = '';
+    document.getElementById('resultsHeader').style.display = 'none';
+    document.getElementById('homeContent').style.display = '';
     return;
   }
 
-  el.innerHTML = matches.map(m => `
-    <div class="cat-${m.cat}">
-      <div class="result-card">
-        <div class="result-header">
-          <div class="result-icon">${m.icon}</div>
-          <div>
-            <div class="result-name">${m.name}</div>
-            <div class="result-category">${catNames[m.cat]}</div>
-          </div>
-        </div>
-        ${m.tips ? `<div class="result-tips"><strong>出し方:</strong> ${m.tips}</div>` : ''}
-      </div>
-    </div>
-  `).join('');
+  document.getElementById('homeContent').style.display = 'none';
+  const matches = search(q);
+  showSuggest(matches, q);
+  renderResults(matches, q);
 }
+
+function search(q) {
+  q = q.toLowerCase();
+  return DB.filter(item => {
+    if (item.n.toLowerCase().includes(q)) return true;
+    return item.a.some(a => a.toLowerCase().includes(q));
+  }).sort((a, b) => {
+    const aExact = a.n.toLowerCase() === q || a.a.some(x => x.toLowerCase() === q);
+    const bExact = b.n.toLowerCase() === q || b.a.some(x => x.toLowerCase() === q);
+    if (aExact && !bExact) return -1;
+    if (!aExact && bExact) return 1;
+    return a.n.localeCompare(b.n);
+  });
+}
+
+function showSuggest(matches, q) {
+  const el = document.getElementById('suggest');
+  if (matches.length === 0 || q.length < 1) { el.classList.remove('show'); return; }
+  el.classList.add('show');
+  el.innerHTML = matches.slice(0, 8).map(m =>
+    `<div class="suggest-item" onclick="searchFor('${m.n}')">${highlightMatch(m.n, q)}<span class="si-cat">${cats[m.c].icon} ${cats[m.c].name}</span></div>`
+  ).join('');
+}
+
+function highlightMatch(text, q) {
+  const idx = text.toLowerCase().indexOf(q.toLowerCase());
+  if (idx === -1) return esc(text);
+  return esc(text.slice(0, idx)) + '<strong style="color:var(--accent)">' + esc(text.slice(idx, idx + q.length)) + '</strong>' + esc(text.slice(idx + q.length));
+}
+
+function searchFor(q) {
+  document.getElementById('search').value = q;
+  document.getElementById('suggest').classList.remove('show');
+  addRecent(q);
+  onInput();
+}
+
+function clearSearch() {
+  document.getElementById('search').value = '';
+  document.getElementById('clearBtn').classList.remove('show');
+  document.getElementById('suggest').classList.remove('show');
+  document.getElementById('results').innerHTML = '';
+  document.getElementById('resultsHeader').style.display = 'none';
+  document.getElementById('homeContent').style.display = '';
+  document.getElementById('search').focus();
+  activeTab = 'all';
+  tabsEl.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  tabsEl.querySelector('[data-cat="all"]').classList.add('active');
+}
+
+// Region change
+function onRegionChange() {
+  currentRegion = document.getElementById('regionSelect').value;
+  localStorage.setItem('gomi_region', currentRegion);
+  // Re-render if results are showing
+  const q = document.getElementById('search').value.trim();
+  if (q) { renderResults(search(q), q); }
+  else if (activeTab !== 'all') { renderByCategory(); }
+}
+
+// Close suggest on outside click
+document.addEventListener('click', e => {
+  if (!document.getElementById('searchBox').contains(e.target)) {
+    document.getElementById('suggest').classList.remove('show');
+  }
+});
+
+// ============================================================
+//  Render
+// ============================================================
+function renderResults(matches, q) {
+  const el = document.getElementById('results');
+  const header = document.getElementById('resultsHeader');
+
+  if (matches.length === 0) {
+    header.style.display = 'none';
+    el.innerHTML = `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5-2 4-2 4 2 4 2"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/></svg><p>「${esc(q)}」に一致する品目が見つかりませんでした。<br>別の名前で検索してみてください。</p></div>`;
+    return;
+  }
+
+  header.style.display = '';
+  header.innerHTML = `<span><strong>${matches.length}</strong> 件の結果</span><span>「${esc(q)}」で検索</span>`;
+  el.innerHTML = matches.map((m, i) => renderCard(m, i)).join('');
+}
+
+function renderByCategory() {
+  const q = document.getElementById('search').value.trim();
+  if (q) return; // search mode
+
+  document.getElementById('homeContent').style.display = 'none';
+  const header = document.getElementById('resultsHeader');
+  const el = document.getElementById('results');
+
+  if (activeTab === 'all') {
+    document.getElementById('homeContent').style.display = '';
+    el.innerHTML = '';
+    header.style.display = 'none';
+    return;
+  }
+
+  const items = DB.filter(i => i.c === activeTab);
+  header.style.display = '';
+  header.innerHTML = `<span>${cats[activeTab].icon} <strong>${cats[activeTab].name}</strong> — ${items.length}件</span>`;
+  el.innerHTML = items.map((m, i) => renderCard(m, i)).join('');
+}
+
+function renderCard(m, i) {
+  const cat = cats[m.c];
+  const aliasStr = m.a.slice(0, 5).join('、');
+  const stepsHtml = m.steps ? `<ol class="rc-steps">${m.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : '';
+  const warnHtml = m.warn ? `<div class="rc-warning"><span>⚠️</span><span>${esc(m.warn)}</span></div>` : '';
+  const tipsHtml = m.tips ? `<div class="rc-tip"><span class="rc-tip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><span>${esc(m.tips)}</span></div>` : '';
+
+  // Regional note
+  let regionHtml = '';
+  const regData = REG[m.n];
+  if (regData && currentRegion !== 'default' && regData[currentRegion]) {
+    regionHtml = `<div class="region-note"><span class="rn-icon">📍</span><span class="rn-text"><strong>${regionNames[currentRegion]}のルール：</strong>${esc(regData[currentRegion])}</span></div>`;
+  } else if (regData && currentRegion === 'default') {
+    const cityCount = Object.keys(regData).length;
+    regionHtml = `<div class="region-note" style="background:var(--gray-l);border-color:var(--border);color:var(--text2)"><span class="rn-icon">📍</span><span class="rn-text">この品目は<strong>${cityCount}都市</strong>で地域別ルールがあります。上の地域選択で確認できます。</span></div>`;
+  }
+  const hasRegion = regData ? '<span class="region-badge">📍地域別</span>' : '';
+
+  return `<div class="result-card cat-${m.c}" style="animation-delay:${i * 30}ms" onclick="toggleCard(this)">
+    <div class="rc-main">
+      <div class="rc-icon">${cat.icon}</div>
+      <div class="rc-body">
+        <div class="rc-name">${esc(m.n)}${hasRegion}</div>
+        <div class="rc-aliases">${esc(aliasStr)}</div>
+      </div>
+      <span class="rc-badge">${cat.name}</span>
+      <span class="rc-chevron">▼</span>
+    </div>
+    <div class="rc-detail"><div class="rc-detail-inner">${tipsHtml}${stepsHtml}${regionHtml}${warnHtml}</div></div>
+  </div>`;
+}
+
+function toggleCard(el) { el.classList.toggle('open'); }
+
+// ============================================================
+//  Recent searches
+// ============================================================
+function addRecent(q) {
+  recentSearches = recentSearches.filter(r => r !== q);
+  recentSearches.unshift(q);
+  if (recentSearches.length > 10) recentSearches.pop();
+  localStorage.setItem('gomi_recent', JSON.stringify(recentSearches));
+  renderRecent();
+}
+
+function renderRecent() {
+  const el = document.getElementById('recentTags');
+  const section = document.getElementById('recentSection');
+  if (recentSearches.length === 0) { section.style.display = 'none'; return; }
+  section.style.display = '';
+  el.innerHTML = recentSearches.map(r => `<span class="tag" onclick="searchFor('${esc(r)}')">${esc(r)}</span>`).join('');
+}
+
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 </script>
 </body>
 </html>
