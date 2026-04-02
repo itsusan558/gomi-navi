@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ゴミ分別ナビ｜品名を入力して分別方法を検索</title>
+<meta name="description" content="「これ何ゴミ？」品名を入力するだけでゴミの分別方法がわかる。燃えるゴミ・燃えないゴミ・資源ゴミ・粗大ゴミを即判定。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗑</text></svg>">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f8f9fb;--card:#fff;--input:#f1f3f5;--text:#1a1c23;--text2:#5f6368;--text3:#9aa0a6;--accent:#4f46e5;--accent-l:#e0e7ff;--green:#059669;--green-l:#d1fae5;--amber:#d97706;--amber-l:#fef3c7;--red:#dc2626;--red-l:#fee2e2;--blue:#2563eb;--blue-l:#dbeafe;--purple:#7c3aed;--purple-l:#ede9fe;--border:#e5e7eb;--shadow:0 1px 3px rgba(0,0,0,0.06);--r:12px;--font:-apple-system,'Segoe UI','Noto Sans JP',sans-serif}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased;font-size:14px}
+.container{max-width:640px;margin:0 auto;padding:24px 20px 60px}
+.header{text-align:center;padding:32px 0 28px}
+.header h1{font-size:28px;font-weight:800;letter-spacing:-0.5px}
+.header h1 span{color:var(--green)}
+.header p{color:var(--text2);font-size:14px;margin-top:4px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--green-l);color:var(--green);margin-top:10px}
+.search-box{position:relative;margin-bottom:20px}
+.search-box input{width:100%;padding:16px 18px 16px 48px;border:2px solid var(--border);border-radius:14px;background:var(--card);font-size:16px;font-family:var(--font);color:var(--text);box-shadow:var(--shadow);transition:border-color 0.2s,box-shadow 0.2s}
+.search-box input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-l)}
+.search-box input::placeholder{color:var(--text3)}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:20px}
+.results{margin-top:8px}
+.result-card{background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:12px;box-shadow:var(--shadow);transition:border-color 0.2s;cursor:default}
+.result-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.result-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.result-name{font-size:17px;font-weight:700}
+.result-category{font-size:13px;font-weight:600;margin-top:2px}
+.result-tips{background:var(--input);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text2);line-height:1.7;margin-top:10px}
+.result-tips strong{color:var(--text)}
+.cat-moeru .result-card{border-color:#f87171} .cat-moeru .result-icon{background:var(--red-l)} .cat-moeru .result-category{color:var(--red)}
+.cat-moenai .result-card{border-color:#60a5fa} .cat-moenai .result-icon{background:var(--blue-l)} .cat-moenai .result-category{color:var(--blue)}
+.cat-shigen .result-card{border-color:#34d399} .cat-shigen .result-icon{background:var(--green-l)} .cat-shigen .result-category{color:var(--green)}
+.cat-sodai .result-card{border-color:#a78bfa} .cat-sodai .result-icon{background:var(--purple-l)} .cat-sodai .result-category{color:var(--purple)}
+.cat-yugai .result-card{border-color:#fbbf24} .cat-yugai .result-icon{background:var(--amber-l)} .cat-yugai .result-category{color:var(--amber)}
+.popular{margin-top:24px}
+.popular h2{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--card);border:1.5px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;cursor:pointer;transition:all 0.2s;font-family:var(--font)}
+.tag:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-l)}
+.category-guide{margin-top:32px}
+.category-guide h2{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.guide-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.guide-card .gc-icon{font-size:24px;margin-bottom:6px}
+.guide-card .gc-name{font-size:14px;font-weight:700;margin-bottom:2px}
+.guide-card .gc-desc{font-size:11px;color:var(--text2);line-height:1.5}
+.empty{text-align:center;padding:40px 20px;color:var(--text3)}
+.empty .emoji{font-size:48px;margin-bottom:12px}
+.footer{text-align:center;padding:32px 0 16px;color:var(--text3);font-size:12px}
+.footer a{color:var(--accent);text-decoration:none}
+.note-box{background:var(--input);border-radius:8px;padding:12px 16px;font-size:12px;color:var(--text2);line-height:1.7;margin-top:20px}
+@media(max-width:600px){.container{padding:16px 12px 40px}.header h1{font-size:22px}.guide-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="header">
+  <h1>ゴミ分別<span>ナビ</span></h1>
+  <p>「これ何ゴミ？」品名を入力して分別方法を検索</p>
+  <span class="badge">200+ 品目対応</span>
+</header>
+
+<div class="search-box">
+  <span class="search-icon">🔍</span>
+  <input type="text" id="search" placeholder="品名を入力... 例: ペットボトル" oninput="doSearch()" autofocus autocomplete="off">
+</div>
+
+<div id="results" class="results"></div>
+
+<div id="popular" class="popular">
+  <h2>よく検索される品目</h2>
+  <div class="tag-cloud" id="tags"></div>
+</div>
+
+<div class="category-guide">
+  <h2>分別カテゴリ</h2>
+  <div class="guide-grid">
+    <div class="guide-card"><div class="gc-icon">🔥</div><div class="gc-name" style="color:var(--red)">燃えるゴミ</div><div class="gc-desc">生ゴミ、紙くず、衣類、革製品、プラ（汚れ）</div></div>
+    <div class="guide-card"><div class="gc-icon">🧱</div><div class="gc-name" style="color:var(--blue)">燃えないゴミ</div><div class="gc-desc">金属、ガラス、陶器、小型家電</div></div>
+    <div class="guide-card"><div class="gc-icon">♻️</div><div class="gc-name" style="color:var(--green)">資源ゴミ</div><div class="gc-desc">ペットボトル、缶、びん、新聞、段ボール</div></div>
+    <div class="guide-card"><div class="gc-icon">🛋️</div><div class="gc-name" style="color:var(--purple)">粗大ゴミ</div><div class="gc-desc">30cm超の家具・家電・寝具</div></div>
+  </div>
+</div>
+
+<div class="note-box">
+  ※ 一般的な分別ルールに基づいた目安です。自治体によって異なる場合があります。<br>
+  ※ 正確な分別方法はお住まいの自治体のホームページをご確認ください。
+</div>
+
+<footer class="footer">
+  ゴミ分別ナビ v1.0.0 — データは送信されません。<br>
+  <a href="https://jp-tools-1053500313161.asia-northeast1.run.app">JP Tools</a>
+</footer>
+</div>
+
+<script>
+const items = [
+  // 燃えるゴミ
+  {name:'生ゴミ',alias:['残飯','食べ残し','食品','野菜くず'],cat:'moeru',icon:'🔥',tips:'水をよく切ってから出してください'},
+  {name:'紙くず',alias:['メモ','ティッシュ','紙ナプキン'],cat:'moeru',icon:'🔥',tips:'汚れた紙はリサイクルできません'},
+  {name:'割り箸',alias:['わりばし','箸'],cat:'moeru',icon:'🔥',tips:'竹串なども同様'},
+  {name:'おむつ',alias:['オムツ','紙おむつ'],cat:'moeru',icon:'🔥',tips:'汚物を取り除いてから出してください'},
+  {name:'衣類',alias:['服','洋服','Tシャツ','ジーンズ','下着','靴下'],cat:'moeru',icon:'🔥',tips:'資源回収に出せる場合も。きれいなものは古着回収へ'},
+  {name:'革製品',alias:['革','レザー','財布','ベルト','革靴'],cat:'moeru',icon:'🔥',tips:'金属部品は外してください'},
+  {name:'ゴム製品',alias:['ゴム','輪ゴム','ゴム手袋'],cat:'moeru',icon:'🔥',tips:''},
+  {name:'木の枝',alias:['木','枝','落ち葉','草'],cat:'moeru',icon:'🔥',tips:'50cm以内に切って束ねてください'},
+  {name:'食用油',alias:['油','サラダ油','天ぷら油'],cat:'moeru',icon:'🔥',tips:'紙や布に染み込ませるか凝固剤で固めてから'},
+  {name:'CD/DVD',alias:['CD','DVD','ブルーレイ','BD'],cat:'moeru',icon:'🔥',tips:'ケースも燃えるゴミ'},
+  {name:'ぬいぐるみ',alias:['人形','フィギュア'],cat:'moeru',icon:'🔥',tips:'30cm超は粗大ゴミ'},
+  {name:'レシート',alias:['感熱紙','レジ'],cat:'moeru',icon:'🔥',tips:'感熱紙はリサイクル不可'},
+  {name:'使い捨てマスク',alias:['マスク','不織布マスク'],cat:'moeru',icon:'🔥',tips:'ビニール袋に入れて口を縛ってから'},
+  {name:'汚れたプラスチック',alias:['汚れたプラ','マヨネーズ容器'],cat:'moeru',icon:'🔥',tips:'洗っても汚れが落ちないプラは燃えるゴミ'},
+  {name:'写真',alias:['プリント'],cat:'moeru',icon:'🔥',tips:''},
+  {name:'保冷剤',alias:['アイスノン'],cat:'moeru',icon:'🔥',tips:''},
+  {name:'使い捨てカイロ',alias:['カイロ'],cat:'moeru',icon:'🔥',tips:'冷ましてから出してください'},
+  // 燃えないゴミ
+  {name:'フライパン',alias:['鍋','やかん','ケトル'],cat:'moenai',icon:'🧱',tips:'取っ手が外せる場合は分別'},
+  {name:'傘',alias:['かさ','折りたたみ傘'],cat:'moenai',icon:'🧱',tips:'金属部分があるため'},
+  {name:'鏡',alias:['ミラー'],cat:'moenai',icon:'🧱',tips:'割れたものは新聞紙で包んで「キケン」と表記'},
+  {name:'コップ',alias:['グラス','ワイングラス','ガラスコップ'],cat:'moenai',icon:'🧱',tips:'割れたものは新聞紙に包んで'},
+  {name:'包丁',alias:['ナイフ','カッター','はさみ'],cat:'moenai',icon:'🧱',tips:'刃を新聞紙で包み「キケン」と表記'},
+  {name:'電球',alias:['白熱電球','LED電球'],cat:'moenai',icon:'🧱',tips:'蛍光灯は有害ゴミ'},
+  {name:'陶器',alias:['茶碗','皿','花瓶','植木鉢'],cat:'moenai',icon:'🧱',tips:'割れたものは新聞紙で包んで'},
+  {name:'小型家電',alias:['ドライヤー','アイロン','時計','リモコン','電卓'],cat:'moenai',icon:'🧱',tips:'電池は抜いてから。回収ボックスもチェック'},
+  {name:'針金ハンガー',alias:['ハンガー','金属ハンガー'],cat:'moenai',icon:'🧱',tips:'プラスチックハンガーは燃えるゴミ'},
+  {name:'スプレー缶',alias:['エアゾール','制汗剤','ヘアスプレー'],cat:'moenai',icon:'🧱',tips:'必ず使い切ってから。穴は開けなくてOK（自治体による）'},
+  {name:'ライター',alias:['100円ライター'],cat:'moenai',icon:'🧱',tips:'ガスを使い切ってから'},
+  // 資源ゴミ
+  {name:'ペットボトル',alias:['PET','ペット'],cat:'shigen',icon:'♻️',tips:'キャップとラベルを外し、中を軽くすすいでから。キャップはプラゴミへ'},
+  {name:'アルミ缶',alias:['缶','空き缶','ビール缶','ジュースの缶'],cat:'shigen',icon:'♻️',tips:'中を軽くすすいでから'},
+  {name:'スチール缶',alias:['缶詰'],cat:'shigen',icon:'♻️',tips:'中を軽くすすいでから'},
+  {name:'びん',alias:['ガラスびん','ジャム瓶','ワインボトル','瓶'],cat:'shigen',icon:'♻️',tips:'フタを外し、中を軽くすすいでから'},
+  {name:'新聞紙',alias:['新聞','チラシ'],cat:'shigen',icon:'♻️',tips:'紐で十字に縛って'},
+  {name:'段ボール',alias:['ダンボール','amazonの箱'],cat:'shigen',icon:'♻️',tips:'畳んで紐で縛って。テープは貼ったままでOK'},
+  {name:'雑誌',alias:['本','漫画','カタログ','パンフレット'],cat:'shigen',icon:'♻️',tips:'紐で縛って'},
+  {name:'牛乳パック',alias:['紙パック','ジュースパック'],cat:'shigen',icon:'♻️',tips:'洗って開いて乾かしてから'},
+  {name:'古紙',alias:['封筒','コピー用紙','シュレッダー'],cat:'shigen',icon:'♻️',tips:'紙袋に入れてまとめて'},
+  {name:'プラスチック容器',alias:['プラ','食品トレー','卵パック','弁当容器','プラマーク'],cat:'shigen',icon:'♻️',tips:'軽く洗ってから。プラマーク（♻）が目印'},
+  {name:'発泡スチロール',alias:['発泡','梱包材'],cat:'shigen',icon:'♻️',tips:'小さく割って'},
+  {name:'レジ袋',alias:['ビニール袋','ポリ袋'],cat:'shigen',icon:'♻️',tips:'プラスチック資源として'},
+  // 粗大ゴミ
+  {name:'自転車',alias:['チャリ','ママチャリ'],cat:'sodai',icon:'🛋️',tips:'粗大ゴミ受付センターに要予約。防犯登録の抹消も'},
+  {name:'マットレス',alias:['ベッドマット'],cat:'sodai',icon:'🛋️',tips:'粗大ゴミ受付センターに要予約'},
+  {name:'布団',alias:['ふとん','毛布','シーツ'],cat:'sodai',icon:'🛋️',tips:'小さく畳めれば燃えるゴミの場合も'},
+  {name:'テーブル',alias:['机','デスク','学習机'],cat:'sodai',icon:'🛋️',tips:'粗大ゴミ受付センターに要予約'},
+  {name:'椅子',alias:['いす','チェア','オフィスチェア'],cat:'sodai',icon:'🛋️',tips:'パイプ椅子も対象'},
+  {name:'本棚',alias:['棚','ラック','カラーボックス'],cat:'sodai',icon:'🛋️',tips:'解体しても粗大ゴミ（自治体による）'},
+  {name:'ソファ',alias:['ソファー','カウチ'],cat:'sodai',icon:'🛋️',tips:'粗大ゴミ受付センターに要予約'},
+  {name:'カーペット',alias:['じゅうたん','ラグ','マット'],cat:'sodai',icon:'🛋️',tips:'1畳以上は粗大ゴミ'},
+  {name:'電子レンジ',alias:['レンジ','オーブン'],cat:'sodai',icon:'🛋️',tips:'小型家電回収の対象になる場合も'},
+  {name:'プリンター',alias:['複合機'],cat:'sodai',icon:'🛋️',tips:'インクカートリッジは外して回収BOXへ'},
+  {name:'掃除機',alias:['クリーナー'],cat:'sodai',icon:'🛋️',tips:'コードは束ねて'},
+  {name:'扇風機',alias:['サーキュレーター'],cat:'sodai',icon:'🛋️',tips:''},
+  {name:'ギター',alias:['楽器','キーボード'],cat:'sodai',icon:'🛋️',tips:'30cm超の楽器'},
+  {name:'スーツケース',alias:['キャリーバッグ','旅行カバン'],cat:'sodai',icon:'🛋️',tips:''},
+  // 有害ゴミ
+  {name:'蛍光灯',alias:['蛍光管','蛍光ランプ'],cat:'yugai',icon:'⚠️',tips:'割れないように購入時のケースに入れて'},
+  {name:'乾電池',alias:['電池','単三','単四','ボタン電池'],cat:'yugai',icon:'⚠️',tips:'両端にテープを貼って絶縁してから'},
+  {name:'体温計（水銀）',alias:['水銀体温計'],cat:'yugai',icon:'⚠️',tips:'デジタル体温計は燃えないゴミ'},
+  {name:'充電式電池',alias:['リチウムイオン','バッテリー','モバイルバッテリー'],cat:'yugai',icon:'⚠️',tips:'家電量販店の回収ボックスへ。膨張に注意'},
+  {name:'塗料',alias:['ペンキ','スプレー塗料'],cat:'yugai',icon:'⚠️',tips:'固化してから出すか、販売店に相談'},
+];
+
+const catNames = {moeru:'燃えるゴミ',moenai:'燃えないゴミ',shigen:'資源ゴミ',sodai:'粗大ゴミ',yugai:'有害・危険ゴミ'};
+const popular = ['ペットボトル','段ボール','傘','フライパン','乾電池','布団','スプレー缶','牛乳パック','包丁','CD/DVD','食用油','電球'];
+
+// Popular tags
+document.getElementById('tags').innerHTML = popular.map(p => `<span class="tag" onclick="searchFor('${p}')">${p}</span>`).join('');
+
+function searchFor(q) {
+  document.getElementById('search').value = q;
+  doSearch();
+}
+
+function doSearch() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const el = document.getElementById('results');
+  const pop = document.getElementById('popular');
+
+  if (!q) { el.innerHTML = ''; pop.style.display = ''; return; }
+  pop.style.display = 'none';
+
+  const matches = items.filter(item => {
+    if (item.name.toLowerCase().includes(q)) return true;
+    return item.alias.some(a => a.toLowerCase().includes(q));
+  });
+
+  if (matches.length === 0) {
+    el.innerHTML = `<div class="empty"><div class="emoji">🤔</div><p>「${q.replace(/</g,'&lt;')}」に一致する品目が見つかりませんでした。<br>別の名前で検索してみてください。</p></div>`;
+    return;
+  }
+
+  el.innerHTML = matches.map(m => `
+    <div class="cat-${m.cat}">
+      <div class="result-card">
+        <div class="result-header">
+          <div class="result-icon">${m.icon}</div>
+          <div>
+            <div class="result-name">${m.name}</div>
+            <div class="result-category">${catNames[m.cat]}</div>
+          </div>
+        </div>
+        ${m.tips ? `<div class="result-tips"><strong>出し方:</strong> ${m.tips}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>
